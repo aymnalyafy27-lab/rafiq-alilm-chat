@@ -1,0 +1,2485 @@
+
+/* =========================================
+   رفيق العلم - التصميم الأساسي للموقع
+   الملف: css/style.css
+========================================= */
+
+/* 1. إعدادات عامة */
+
+:root {
+    --navy: #173548;
+    --navy-light: #254b60;
+    --green: #789783;
+    --green-light: #e5eee6;
+    --gold: #c6a66a;
+    --cream: #f8f7f2;
+    --white: #ffffff;
+    --text: #26343c;
+    --muted: #78858b;
+    --border: #e7e9e5;
+    --shadow: 0 8px 30px rgba(25, 49, 60, 0.07);
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    direction: rtl;
+    font-family: "Tahoma", "Arial", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+/* 2. رأس الموقع */
+
+.header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--green-light);
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #59676e;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-button {
+    background: var(--navy);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-button:hover {
+    background: var(--navy-light);
+}
+
+/* 3. القسم الرئيسي */
+
+.hero {
+    padding: 85px 0 75px;
+    background:
+        radial-gradient(circle at 10% 20%, #e9efe7 0, transparent 30%),
+        linear-gradient(135deg, #faf9f5, #f0f3ed);
+}
+
+.hero-content {
+    max-width: 790px;
+    margin: auto;
+    text-align: center;
+}
+
+.hero-label {
+    display: inline-block;
+    background: var(--green-light);
+    color: #53745d;
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    color: var(--navy);
+    font-size: clamp(30px, 5vw, 49px);
+    line-height: 1.5;
+    margin-bottom: 18px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    color: #69767c;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 25px;
+    border-radius: 11px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: var(--navy);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--navy-light);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: white;
+    color: var(--navy);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    border-color: var(--green);
+}
+
+/* 4. مساحة رفع الكتاب */
+
+.upload-section {
+    margin-top: -25px;
+    position: relative;
+    z-index: 2;
+}
+
+.upload-card {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.upload-card h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.upload-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 23px;
+}
+
+.upload-area {
+    display: block;
+    padding: 30px 15px;
+    border: 2px dashed #cbd9cd;
+    background: #fbfcfa;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-area:hover {
+    background: #f2f7f2;
+    border-color: var(--green);
+}
+
+.upload-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.upload-area strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.upload-area span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.upload-area input {
+    display: none;
+}
+
+.upload-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.depth-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 190px;
+}
+
+.depth-control label {
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.depth-control select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 9px;
+    color: var(--text);
+    outline: none;
+}
+
+.depth-control select:focus {
+    border-color: var(--green);
+}
+
+/* 5. الأقسام العامة */
+
+.section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 42px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* 6. بطاقات المميزات */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 27px;
+    transition: 0.25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    width: 51px;
+    height: 51px;
+    display: grid;
+    place-items: center;
+    background: var(--green-light);
+    border-radius: 14px;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* 7. قسم طريقة العمل */
+
+.how-section {
+    background: #eef2ec;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    text-align: center;
+    padding: 25px 18px;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.step-card h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 8. قسم عن الموقع */
+
+.about-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 40px;
+}
+
+.about-text h2 {
+    color: var(--navy);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: #68767c;
+    margin-bottom: 12px;
+}
+
+.about-visual {
+    min-height: 220px;
+    background: linear-gradient(145deg, #e8eee7, #f7f4eb);
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+}
+
+/* 9. التذييل */
+
+.footer {
+    background: var(--navy);
+    color: white;
+    padding: 35px 0;
+    margin-top: 30px;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    color: #c6d1d5;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #d5dfe2;
+    font-size: 13px;
+}
+
+/* 10. تصميم الهواتف والأجهزة الصغيرة */
+
+@media (max-width: 800px) {
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        font-size: 15px;
+    }
+
+    .navbar {
+        min-height: 65px;
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        padding: 7px 0;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .hero {
+        padding: 55px 0 65px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .upload-card {
+        padding: 21px 16px;
+    }
+
+    .upload-options {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .upload-options .primary-button {
+        width: 100%;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 22px;
+    }
+
+    .about-card {
+        padding: 23px;
+    }
+
+    .about-text h2 {
+        font-size: 23px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+}
+
+/* =========================================
+   توافق التصميم مع عناصر HTML الحالية
+   أضف هذا القسم في نهاية style.css
+========================================= */
+
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--green-light);
+    color: var(--navy);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.main-nav a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--green);
+}
+
+.header-button {
+    background: var(--navy);
+    color: white;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 45px;
+    max-width: 1160px;
+    text-align: right;
+}
+
+.hero-text {
+    text-align: right;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: var(--green-light);
+    color: #53745d;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.hero-text h1 {
+    color: var(--navy);
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.55;
+    margin-bottom: 16px;
+}
+
+.hero-text h1 span {
+    color: var(--green);
+}
+
+.hero-text p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 23px;
+}
+
+.hero-actions {
+    justify-content: flex-start;
+}
+
+.hero-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.hero-card {
+    background: white;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.book-illustration {
+    min-height: 245px;
+    display: grid;
+    place-items: center;
+    background: #eef2ec;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.book-page {
+    width: 180px;
+    min-height: 210px;
+    background: #fffdf8;
+    border-right: 5px solid var(--gold);
+    border-radius: 7px;
+    box-shadow: 0 12px 25px rgba(20, 40, 50, 0.12);
+    padding: 25px 18px;
+    text-align: center;
+    transform: rotate(-3deg);
+}
+
+.book-symbol {
+    display: block;
+    font-size: 36px;
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.book-page h3 {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.book-page p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.hero-card-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 17px;
+}
+
+.hero-card-caption strong {
+    color: var(--navy);
+}
+
+.hero-card-caption span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.book-section {
+    padding-top: 55px;
+}
+
+.upload-card {
+    text-align: center;
+}
+
+.upload-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 13px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.upload-button {
+    display: inline-flex;
+    padding: 12px 23px;
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+.file-name {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.upload-card .depth-control {
+    max-width: 400px;
+    margin: 22px auto;
+    text-align: right;
+}
+
+.upload-card > .primary-button {
+    margin-top: 10px;
+}
+
+.features-section {
+    background: #f0f3ee;
+}
+
+.feature-card a {
+    display: inline-block;
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.about-section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content h2 {
+    color: var(--navy);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.about-content > p {
+    color: var(--muted);
+    line-height: 2;
+}
+
+.learning-points {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.learning-points span {
+    padding: 9px 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 13px;
+    color: var(--navy);
+}
+
+.site-footer {
+    background: var(--navy);
+    color: white;
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.site-footer .brand {
+    color: white;
+}
+
+.site-footer p {
+    color: #d1dce0;
+    font-size: 13px;
+}
+
+.copyright {
+    color: #aebfc6;
+    font-size: 12px;
+}
+
+/* الهاتف */
+
+@media (max-width: 800px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-card {
+        max-width: 430px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .main-nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 17px;
+    }
+
+    .header-button {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-nav {
+        gap: 10px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .hero-text h1 {
+        font-size: 29px;
+    }
+
+    .hero-card {
+        padding: 15px;
+    }
+
+    .book-illustration {
+        min-height: 210px;
+    }
+
+    .book-page {
+        min-height: 180px;
+    }
+
+    .upload-card > .primary-button {
+        width: 100%;
+    }
+}
+/* =========================================
+   استوديو شرح الكتب
+   Studio page design
+========================================= */
+
+.studio-hero {
+    padding: 55px 0 45px;
+    background: linear-gradient(145deg, #f0f4ee, #faf9f5);
+    text-align: center;
+}
+
+.studio-hero h1 {
+    color: var(--navy);
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.studio-hero p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+.studio-section {
+    padding: 45px 0 80px;
+}
+
+.studio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 25px;
+}
+
+.studio-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.studio-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 27px;
+    box-shadow: 0 4px 15px rgba(25, 49, 60, 0.035);
+}
+
+.studio-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.studio-step {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--green-light);
+    color: var(--green);
+    font-weight: bold;
+}
+
+.studio-card-heading h2 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 3px;
+}
+
+.studio-card-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* رفع الكتاب */
+
+.studio-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    border: 2px dashed #cbd9cd;
+    background: #fbfcfa;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.studio-upload:hover {
+    background: #f2f7f2;
+    border-color: var(--green);
+}
+
+.studio-upload-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.studio-upload strong {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.studio-upload span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.studio-file-information {
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    background: #f7f8f5;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* الحقول */
+
+.studio-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.studio-field:last-child {
+    margin-bottom: 0;
+}
+
+.studio-field label {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.studio-field select {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    outline: none;
+}
+
+.studio-field select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(120, 151, 131, 0.12);
+}
+
+/* عمق الشرح */
+
+.depth-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.depth-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.depth-option:hover {
+    border-color: #b8cbbb;
+    background: #fbfcfa;
+}
+
+.depth-option.selected {
+    border-color: var(--green);
+    background: #f2f7f2;
+}
+
+.depth-option input {
+    margin-top: 5px;
+    accent-color: var(--green);
+}
+
+.depth-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.depth-option-content strong {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.depth-option-content span {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* طرق التعلم */
+
+.learning-methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.method-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    background: #fbfcfa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.method-option:hover {
+    border-color: #c1d1c3;
+}
+
+.method-option input {
+    margin-top: 5px;
+    accent-color: var(--green);
+}
+
+.method-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.method-option strong {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.method-option small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* التعليمات الإضافية */
+
+#learning-instructions {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    resize: vertical;
+    min-height: 120px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    line-height: 1.9;
+}
+
+#learning-instructions:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(120, 151, 131, 0.12);
+}
+
+#learning-instructions::placeholder {
+    color: #a2abad;
+}
+
+/* زر البدء */
+
+.studio-submit {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.studio-submit button {
+    border: none;
+    width: 100%;
+    min-height: 52px;
+    font-size: 15px;
+}
+
+.studio-submit p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* الجانب الإرشادي */
+
+.studio-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.sidebar-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.journey-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.journey-step:last-child {
+    margin-bottom: 0;
+}
+
+.journey-step > span {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.journey-step strong {
+    display: block;
+    color: var(--navy);
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.journey-step p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sidebar-note {
+    background: #edf3ed;
+    border: 1px solid #e0e9df;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.sidebar-note strong {
+    color: #4f7258;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.sidebar-note p {
+    color: #65796a;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* الهواتف */
+
+@media (max-width: 900px) {
+
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .studio-hero {
+        padding: 38px 0 30px;
+    }
+
+    .studio-hero h1 {
+        font-size: 26px;
+    }
+
+    .studio-hero p {
+        font-size: 13px;
+    }
+
+    .studio-section {
+        padding: 28px 0 55px;
+    }
+
+    .studio-card {
+        padding: 19px 15px;
+    }
+
+    .studio-card-heading h2 {
+        font-size: 17px;
+    }
+
+    .learning-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-upload {
+        padding: 27px 12px;
+    }
+
+}
+.depth-option:has(input:checked) {
+    border-color: var(--green);
+    background: #f2f7f2;
+} 
+/* =========================================
+   LIBRARY PAGE - صفحة المكتبة
+========================================= */
+
+.library-hero {
+    padding: 65px 20px 35px;
+    text-align: center;
+}
+
+.library-heading {
+    max-width: 750px;
+    margin: auto;
+}
+
+.library-heading h1 {
+    font-size: 38px;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.library-heading p {
+    color: var(--text-light);
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* إحصائيات المكتبة */
+
+.library-stats-section {
+    padding: 20px 0 40px;
+}
+
+.library-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.library-stat-card {
+    background: white;
+    border: 1px solid #e8ece8;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.library-stat-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.library-stat-label {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.library-stat-text {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+/* قسم الكتب */
+
+.library-section {
+    padding: 35px 0 70px;
+}
+
+.library-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.library-toolbar-title h2 {
+    font-size: 25px;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.library-toolbar-title p {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.library-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.library-search {
+    min-width: 220px;
+    padding: 12px 15px;
+    border: 1px solid #dfe5df;
+    border-radius: 10px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.library-search:focus {
+    border-color: var(--green);
+}
+
+.library-controls select {
+    padding: 12px;
+    border: 1px solid #dfe5df;
+    border-radius: 10px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* الحالة عندما تكون المكتبة فارغة */
+
+.library-empty {
+    text-align: center;
+    padding: 55px 20px;
+    background: white;
+    border: 1px dashed #d8e1d8;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.library-empty-illustration {
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.library-empty h3 {
+    color: var(--dark);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.library-empty p {
+    color: var(--text-light);
+    line-height: 1.9;
+    max-width: 500px;
+    margin: 0 auto 22px;
+}
+
+.library-empty .primary-button {
+    display: inline-flex;
+    text-decoration: none;
+}
+
+/* شبكة الكتب */
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* لا توجد نتائج للبحث */
+
+.library-no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #e8ece8;
+}
+
+.library-no-results:not([hidden]) {
+    display: block;
+}
+
+/* بطاقة الإلهام */
+
+.library-inspiration {
+    margin-top: 35px;
+}
+
+.inspiration-card {
+    background: linear-gradient(135deg, #edf5ed, #f7faf7);
+    border-radius: 18px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.inspiration-content {
+    max-width: 600px;
+}
+
+.inspiration-content h3 {
+    color: var(--dark);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.inspiration-content p {
+    color: var(--text-light);
+    line-height: 1.9;
+}
+
+.inspiration-visual {
+    font-size: 65px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   RESPONSIVE - توافق المكتبة مع الهاتف
+========================================= */
+
+@media (max-width: 900px) {
+
+    .library-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .library-hero {
+        padding: 40px 15px 25px;
+    }
+
+    .library-heading h1 {
+        font-size: 29px;
+    }
+
+    .library-heading p {
+        font-size: 14px;
+    }
+
+    .library-stats {
+        gap: 12px;
+    }
+
+    .library-stat-card {
+        padding: 17px 12px;
+    }
+
+    .library-stat-icon {
+        font-size: 23px;
+    }
+
+    .library-stat-text {
+        font-size: 23px;
+    }
+
+    .library-toolbar {
+        align-items: stretch;
+    }
+
+    .library-controls {
+        width: 100%;
+    }
+
+    .library-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .library-controls select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inspiration-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .inspiration-visual {
+        font-size: 50px;
+    }
+
+   }
+/* =========================================
+   LIBRARY BOOK CARDS
+   بطاقات الكتب المخزنة
+========================================= */
+
+/* ضمان إخفاء العناصر التي تحمل hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* شبكة بطاقات المكتبة */
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* البطاقة */
+.library-book-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e4e9e4;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(23, 53, 72, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.library-book-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(23, 53, 72, 0.08);
+}
+
+/* غلاف الكتاب */
+.library-book-cover {
+    min-height: 175px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #edf3ed, #f7f8f4);
+    border-bottom: 1px solid #e8ece8;
+}
+
+.library-book-icon {
+    font-size: 62px;
+    filter: drop-shadow(0 5px 5px rgba(30, 50, 40, 0.08));
+}
+
+.library-book-type {
+    position: absolute;
+    bottom: 13px;
+    right: 13px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #587460;
+    font-size: 11px;
+    font-weight: bold;
+    border: 1px solid #e1e9e1;
+}
+
+/* محتوى البطاقة */
+.library-book-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 19px;
+    min-width: 0;
+}
+
+.library-book-title {
+    color: #173548;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.library-book-date {
+    color: #899598;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+/* حالة الكتاب */
+.library-book-status {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #edf4ed;
+    color: #587460;
+    font-size: 12px;
+    margin-bottom: 17px;
+}
+
+/* تقدم التعلم */
+.library-book-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.library-book-progress > span {
+    color: #587460;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 35px;
+}
+
+.progress-track {
+    flex: 1;
+    height: 7px;
+    border-radius: 20px;
+    background: #e9eeea;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #789783;
+    transition: width 0.3s ease;
+}
+
+/* أزرار البطاقة */
+.library-book-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: auto;
+}
+
+.book-action-button {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #dfe6df;
+    border-radius: 9px;
+    padding: 10px 8px;
+    background: #ffffff;
+    color: #536b5a;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.book-action-button:hover {
+    background: #f2f6f2;
+    border-color: #b9cbbb;
+}
+
+.delete-book-button {
+    flex: 0 0 auto;
+    color: #a45c5c;
+    border-color: #eadede;
+}
+
+.delete-book-button:hover {
+    background: #fff4f4;
+    border-color: #e5caca;
+}
+
+/* حالة الكتاب المكتمل */
+.library-book-card:has(.library-book-status) {
+    position: relative;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .library-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .library-book-card {
+        border-radius: 14px;
+    }
+
+    .library-book-cover {
+        min-height: 140px;
+    }
+
+    .library-book-icon {
+        font-size: 50px;
+    }
+
+    .library-book-content {
+        padding: 16px;
+    }
+
+    .library-book-title {
+        font-size: 15px;
+    }
+
+    .book-action-button {
+        padding: 11px 8px;
+    }
+
+}
+/* =====================================
+   FIX: LONG BOOK TITLES IN STATISTICS
+===================================== */
+
+.library-stat-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+#last-book {
+    display: block;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.5;
+    font-size: clamp(14px, 2.5vw, 20px);
+}
+/* ==========================================
+   RAFIQ AL-ILM
+   STUDY NOTEBOOK DESIGN
+   ========================================== */
+
+
+/* ==========================================
+   1. NOTEBOOK BASE
+   ========================================== */
+
+.notebook-entry-card,
+.notebook-layout,
+.notebook-entries-panel,
+.notebook-form-panel {
+
+    box-sizing: border-box;
+
+}
+
+.notebook-entry-card * {
+
+    box-sizing: border-box;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================
+   2. NOTEBOOK BOOK INFORMATION
+   ========================================== */
+
+#notebook-book-title {
+
+    color: var(--navy);
+
+    font-weight: 800;
+
+    line-height: 1.8;
+
+}
+
+#notebook-book-meta {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   3. NOTEBOOK ERROR
+   ========================================== */
+
+#notebook-error {
+
+    padding: 14px 18px;
+
+    margin: 18px 0;
+
+    background: #fff1f0;
+
+    color: #a83232;
+
+    border: 1px solid #f0c9c9;
+
+    border-radius: 12px;
+
+    line-height: 1.9;
+
+}
+
+
+/* ==========================================
+   4. NOTEBOOK ENTRY CARD
+   ========================================== */
+
+.notebook-entry-card {
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    margin-bottom: 16px;
+
+    box-shadow: 0 3px 12px rgba(23, 53, 72, 0.04);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+
+.notebook-entry-card:hover {
+
+    border-color: rgba(35, 112, 93, 0.25);
+
+    box-shadow: 0 7px 20px rgba(23, 53, 72, 0.07);
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   5. ENTRY HEADER
+   ========================================== */
+
+.notebook-entry-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 14px;
+
+}
+
+
+.notebook-entry-type {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    background: var(--green-light);
+
+    color: var(--green);
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+
+.notebook-entry-date {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   6. ENTRY TITLE
+   ========================================== */
+
+.notebook-entry-title {
+
+    color: var(--navy);
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    line-height: 1.8;
+
+    margin: 0 0 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   7. PAGE NUMBER
+   ========================================== */
+
+.notebook-entry-page {
+
+    display: inline-block;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    background: var(--cream);
+
+    padding: 5px 10px;
+
+    border-radius: 8px;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* ==========================================
+   8. ENTRY CONTENT
+   ========================================== */
+
+.notebook-entry-content {
+
+    color: var(--text);
+
+    font-size: 15px;
+
+    line-height: 2.1;
+
+    overflow-wrap: anywhere;
+
+    white-space: normal;
+
+    margin: 8px 0 16px;
+
+}
+
+
+/* ==========================================
+   9. ENTRY TAGS
+   ========================================== */
+
+.notebook-entry-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 12px 0 18px;
+
+}
+
+
+.notebook-tag {
+
+    display: inline-block;
+
+    background: #f2f5f4;
+
+    color: #52666a;
+
+    border: 1px solid #e1e9e6;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   10. ENTRY ACTIONS
+   ========================================== */
+
+.notebook-entry-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+.notebook-entry-actions button {
+
+    border: 1px solid var(--border);
+
+    background: var(--white);
+
+    border-radius: 9px;
+
+    padding: 9px 17px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+}
+
+
+.notebook-edit-button {
+
+    color: var(--green);
+
+}
+
+
+.notebook-edit-button:hover {
+
+    background: var(--green-light);
+
+    border-color: var(--green);
+
+}
+
+
+.notebook-delete-button {
+
+    color: #b84b4b;
+
+}
+
+
+.notebook-delete-button:hover {
+
+    background: #fff1f0;
+
+    border-color: #d98b8b;
+
+}
+
+
+/* ==========================================
+   11. NOTEBOOK EMPTY STATES
+   ========================================== */
+
+#notebook-empty,
+#notebook-no-results {
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    color: var(--muted);
+
+    line-height: 2;
+
+}
+
+
+/* ==========================================
+   12. NOTEBOOK SEARCH
+   ========================================== */
+
+#notebook-search {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+
+}
+
+
+#entry-type-filter {
+
+    font-family: inherit;
+
+}
+
+
+/* ==========================================
+   13. NOTEBOOK FORM
+   ========================================== */
+
+#entry-form input,
+#entry-form select,
+#entry-form textarea {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    font-family: inherit;
+
+}
+
+
+#entry-form textarea {
+
+    min-height: 150px;
+
+    line-height: 2;
+
+    resize: vertical;
+
+}
+
+
+#entry-form input:focus,
+#entry-form select:focus,
+#entry-form textarea:focus {
+
+    outline: none;
+
+    border-color: var(--green);
+
+    box-shadow: 0 0 0 3px rgba(35, 112, 93, 0.08);
+
+}
+
+
+/* ==========================================
+   14. CONTENT COUNTER
+   ========================================== */
+
+#content-counter {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==========================================
+   15. FORM BUTTONS
+   ========================================== */
+
+#entry-submit,
+#entry-cancel {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+}
+
+
+#entry-submit:hover {
+
+    filter: brightness(0.95);
+
+}
+
+
+#entry-cancel:hover {
+
+    background: #f3f3f3;
+
+}
+
+
+/* ==========================================
+   16. STATISTICS
+   ========================================== */
+
+#entry-count,
+#note-count,
+#question-count {
+
+    font-weight: 800;
+
+    color: var(--green);
+
+}
+
+
+/* ==========================================
+   17. RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .notebook-entry-card {
+
+        padding: 15px;
+
+        border-radius: 13px;
+
+    }
+
+    .notebook-entry-title {
+
+        font-size: 16px;
+
+    }
+
+    .notebook-entry-content {
+
+        font-size: 14px;
+
+        line-height: 2;
+
+    }
+
+    .notebook-entry-actions button {
+
+        flex: 1;
+
+        min-width: 90px;
+
+    }
+
+    .notebook-entry-header {
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .notebook-entry-card {
+
+        padding: 13px;
+
+    }
+
+    .notebook-entry-actions {
+
+        gap: 8px;
+
+    }
+
+    .notebook-entry-actions button {
+
+        padding: 9px 10px;
+
+        font-size: 12px;
+
+    }
+
+   }
